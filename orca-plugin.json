@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 2,
+  "id": "antigravity-usage",
+  "name": "Antigravity Usage",
+  "version": "0.1.0",
+  "description": "Mostra a cota de uso do Antigravity no rodapé e em um painel lateral com grupos de modelos e tempo de reset.",
+  "author": {
+    "name": "MarciusMcflay",
+    "url": "https://github.com/MarciusMcflay"
+  },
+  "repository": "https://github.com/MarciusMcflay/antigravity-usage",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "antigravity-usage",
+        "title": "Antigravity Usage",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "toggle-sidebar",
+        "title": "Alternar painel de cota do Antigravity",
+        "action": "sidebar.right.toggle"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "ag-usage",
+        "icon": "gauge",
+        "text": "AG —",
+        "tone": "neutral",
+        "tooltip": "Antigravity Usage",
+        "command": "toggle-sidebar"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
