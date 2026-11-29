@@ -229,7 +229,7 @@ describe('buildStatusBarState', () => {
     }
 
     const bar = buildStatusBarState(state, now, 'America/Sao_Paulo')
-    assert.equal(bar.text, 'AG 67% 2h51m')
+    assert.equal(bar.text, '▰▰▰▰▱▱ 67% 2h51m')
     assert.equal(bar.tone, 'success')
     assert.equal(
       bar.tooltip,
@@ -258,7 +258,7 @@ describe('buildStatusBarState', () => {
     }
 
     const bar = buildStatusBarState(state, now, 'America/Sao_Paulo')
-    assert.equal(bar.text, 'AG —')
+    assert.equal(bar.text, '▱▱▱▱▱▱ —')
     assert.equal(bar.tone, 'neutral')
     assert.match(bar.tooltip, /^Antigravity fechado — último valor às 18:15/)
     assert.match(bar.tooltip, /Gemini 4 \+ Flash: 85% usado/)
@@ -284,7 +284,7 @@ describe('buildStatusBarState', () => {
     }
 
     const bar = buildStatusBarState(state, now, 'America/Sao_Paulo')
-    assert.equal(bar.text, 'AG —')
+    assert.equal(bar.text, '▱▱▱▱▱▱ —')
     assert.equal(bar.tone, 'neutral')
     assert.equal(bar.tooltip, 'Model A: sem dados')
   })

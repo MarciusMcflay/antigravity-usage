@@ -98,7 +98,7 @@ export function createWorker(overrides: Partial<WorkerDeps> = {}): WorkerModule 
       try {
         await orca.host.call('statusBar.update', {
           id: STATUS_BAR_ID,
-          icon: 'gauge',
+          icon: 'rocket',
           text: bar.text,
           tone: bar.tone,
           tooltip: bar.tooltip

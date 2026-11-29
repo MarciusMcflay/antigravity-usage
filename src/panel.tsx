@@ -95,11 +95,7 @@ export default function Panel() {
                 <Text size="xs">Abra o Antigravity para ler a cota.</Text>
               )}
             </Callout>
-          ) : (
-            <Text muted size="xs">
-              Atualizado <RelativeTime at={current.checkedAt} />
-            </Text>
-          )}
+) : null}
           {snapshot && snapshot.groups.length > 0 ? (
             snapshot.groups.map((group) => <GroupCard key={group.id} group={group} now={now} />)
           ) : snapshot ? (

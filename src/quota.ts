@@ -334,6 +334,17 @@ function formatTooltipLine(group: QuotaGroup, timeZone?: string): string {
   return `${group.name}: ${group.usedPercent}% usado`
 }
 
+const BAR_SEGMENTS = 6
+
+/** Text progress bar, e.g. 67% -> "▰▰▰▰▱▱" (the status bar only draws text and a stock icon). */
+export function formatBar(usedPercent: number | null): string {
+  const filled =
+    usedPercent === null || !Number.isFinite(usedPercent)
+      ? 0
+      : Math.round((clamp(usedPercent, 0, 100) / 100) * BAR_SEGMENTS)
+  return '▰'.repeat(filled) + '▱'.repeat(BAR_SEGMENTS - filled)
+}
+
 export function buildStatusBarState(
   state: UsageState,
   nowMs: number = Date.now(),
@@ -345,13 +356,13 @@ export function buildStatusBarState(
       const header = `Antigravity fechado — último valor às ${lastTime}`
       const lines = state.snapshot.groups.map((g) => formatTooltipLine(g, timeZone))
       return {
-        text: 'AG —',
+        text: `${formatBar(null)} —`,
         tone: 'neutral',
         tooltip: lines.length > 0 ? `${header}\n${lines.join('\n')}` : header
       }
     }
     return {
-      text: 'AG —',
+      text: `${formatBar(null)} —`,
       tone: 'neutral',
       tooltip: 'Antigravity fechado'
     }
@@ -363,14 +374,17 @@ export function buildStatusBarState(
 
   if (!primary || primary.usedPercent === null) {
     return {
-      text: 'AG —',
+      text: `${formatBar(null)} —`,
       tone: 'neutral',
       tooltip: tooltipLines.length > 0 ? tooltipLines.join('\n') : 'Antigravity: sem dados de cota'
     }
   }
 
   const countdown = formatResetCountdown(primary.resetAtMs, nowMs, 'compact')
-  const text = countdown ? `AG ${primary.usedPercent}% ${countdown}` : `AG ${primary.usedPercent}%`
+  const bar = formatBar(primary.usedPercent)
+  const text = countdown
+    ? `${bar} ${primary.usedPercent}% ${countdown}`
+    : `${bar} ${primary.usedPercent}%`
 
   return {
     text,

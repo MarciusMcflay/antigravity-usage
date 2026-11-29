@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "antigravity-usage",
   "name": "Antigravity Usage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mostra a cota de uso do Antigravity no rodapé e em um painel lateral com grupos de modelos e tempo de reset.",
   "author": {
     "name": "MarciusMcflay",
@@ -36,8 +36,8 @@
     "statusBarItems": [
       {
         "id": "ag-usage",
-        "icon": "gauge",
-        "text": "AG —",
+        "icon": "rocket",
+        "text": "▱▱▱▱▱▱ —",
         "tone": "neutral",
         "tooltip": "Antigravity Usage",
         "command": "toggle-sidebar"

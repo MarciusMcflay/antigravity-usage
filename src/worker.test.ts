@@ -71,7 +71,7 @@ describe('worker', () => {
       assert.ok(updates.length >= 1)
       const lastUpdate = updates[updates.length - 1] as Record<string, unknown>
       assert.equal(lastUpdate.id, STATUS_BAR_ID)
-      assert.equal(lastUpdate.text, 'AG 67% 2h51m')
+      assert.equal(lastUpdate.text, '▰▰▰▰▱▱ 67% 2h51m')
       assert.equal(lastUpdate.tone, 'success')
       assert.equal(
         lastUpdate.tooltip,
@@ -124,7 +124,7 @@ describe('worker', () => {
 
       const updates = host.callsOf('statusBar.update')
       const lastUpdate = updates[updates.length - 1] as Record<string, unknown>
-      assert.equal(lastUpdate.text, 'AG —')
+      assert.equal(lastUpdate.text, '▱▱▱▱▱▱ —')
       assert.equal(lastUpdate.tone, 'neutral')
       assert.match(String(lastUpdate.tooltip), /Antigravity fechado — último valor às 18:15/)
       assert.deepEqual(worker.refusals, [])
@@ -159,7 +159,7 @@ describe('worker', () => {
 
       const updates = host.callsOf('statusBar.update')
       const lastUpdate = updates[updates.length - 1] as Record<string, unknown>
-      assert.equal(lastUpdate.text, 'AG —')
+      assert.equal(lastUpdate.text, '▱▱▱▱▱▱ —')
       assert.equal(lastUpdate.tone, 'neutral')
       assert.deepEqual(worker.refusals, [])
     } finally {
